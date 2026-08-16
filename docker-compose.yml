@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  servizio-meteo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: soaptest:latest
+    container_name: servizio-meteo-test
+    ports:
+      - "8080:8080"
+      - "443:443"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT}
+      - ASPNETCORE_URLS=${ASPNETCORE_URLS}
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=${ASPNETCORE_KESTREL_CERT_PASSWORD}
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=${ASPNETCORE_KESTREL_CERT_PATH}
+    volumes:
+      - ${HOST_CERT_DIR}:/https:ro
