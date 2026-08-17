@@ -21,5 +21,5 @@ EXPOSE 443
 # Copia i binari dalla fase di build
 COPY --from=build /app/out .
 
-# Usa il wildcard anche qui per far partire la DLL qualunque sia il nome
+# Esegue solo la DLL principale del progetto
 ENTRYPOINT ["dotnet", "SoapTest.dll"]
